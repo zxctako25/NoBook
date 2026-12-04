@@ -1,3 +1,3 @@
-pub mod json_storage;
+pub mod board_storage;
 
-pub use json_storage::JsonStorage;
+pub use board_storage::BoardStorage;

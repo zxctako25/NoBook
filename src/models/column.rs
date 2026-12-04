@@ -1,7 +1,4 @@
-use serde::{
-    Deserialize, 
-    Serialize
-};
+use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
 use super::task::Task;

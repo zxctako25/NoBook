@@ -1,10 +1,7 @@
+use directories::ProjectDirs;
+use serde::{Deserialize, Serialize};
 use std::fs;
 use std::path::PathBuf;
-use directories::ProjectDirs;
-use serde::{
-    Deserialize, 
-    Serialize
-};
 
 use crate::models::Board;
 
@@ -14,13 +11,14 @@ struct DataFile {
     boards: Vec<Board>,
 }
 
-pub struct JsonStorage {
+pub struct BoardStorage {
     path: PathBuf,
 }
 
-impl JsonStorage {
+impl BoardStorage {
     pub fn new() -> Self {
-        let dirs = ProjectDirs::from("com", "example", "nobook").expect("Failed to get data directory");
+        let dirs =
+            ProjectDirs::from("com", "example", "nobook").expect("Failed to get data directory");
         let dir = dirs.data_dir().to_path_buf();
         if !dir.exists() {
             let _ = fs::create_dir_all(&dir);
